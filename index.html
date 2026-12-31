@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="FBS Budget Analytical Calculator helps you organise your monthly income, track expenses and calculate your remaining budget.">
+
+    <meta name="theme-color" content="#102A43">
+
+    <title>FBS Budget Analytical Calculator</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="brand">
+            <div class="brand-logo">FBS</div>
+            <div class="brand-text">
+                <h1>FBS Budget</h1>
+                <p>Analytical Calculator</p>
+            </div>
+        </div>
+
+        <div class="header-tagline">
+            <span class="status-dot"></span>
+            Smart Financial Planning
+        </div>
+    </header>
+
+    <main class="dashboard">
+
+        <section class="welcome-section">
+            <div>
+                <p class="eyebrow">PERSONAL FINANCE MANAGEMENT</p>
+                <h2>Plan your money.<br>Manage your future.</h2>
+                <p class="welcome-description">
+                    Organise your monthly income, monitor expenses and
+                    understand exactly where your money goes.
+                </p>
+            </div>
+        </section>
+
+        <section class="calculator-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">MONTHLY OVERVIEW</p>
+                    <h2>Budget Planner</h2>
+                </div>
+
+                <div class="currency-control">
+                    <label for="currency">Currency</label>
+                    <select id="currency" name="currency">
+                        <option value="NGN" selected>🇳🇬 NGN (₦)</option>
+                        <option value="USD">🇺🇸 USD ($)</option>
+                    </select>
+                </div>
+            </div>
+
+            <form id="budget-form">
+
+                <section class="income-card">
+                  <div class="budget-title-control">
+    <label for="budget-title">Give Your Budget a Title</label>
+
+    <input
+        type="text"
+        id="budget-title"
+        name="budget-title"
+        placeholder="e.g. January 2027 Monthly Budget"
+        maxlength="80"
+        required
+    >
+</div>
+                    <div class="card-heading">
+                        <div>
+                            <p class="card-label">TOTAL MONTHLY INCOME</p>
+                            <h3>How much do you earn?</h3>
+                        </div>
+                        <span class="income-icon">↗</span>
+                    </div>
+
+                    <label for="income">Enter your monthly income</label>
+                    <input
+                        type="number"
+                        id="income"
+                        name="income"
+                        min="0"
+                        step="0.01"
+                        placeholder="e.g. 250000"
+                        required
+                    >
+                </section>
+
+                <section class="expenses-section">
+
+                    <div class="section-heading expense-heading">
+                        <div>
+                            <p class="eyebrow">SPENDING BREAKDOWN</p>
+                            <h3>Monthly Expenses</h3>
+                        </div>
+                        <p class="section-note">
+                            Record your spending by category.
+                        </p>
+                    </div>
+
+                    <div class="expense-grid">
+
+                        <fieldset class="expense-card" id="rent">
+                            <legend>Rent</legend>
+                            <p class="expense-description">
+                                Housing and accommodation
+                            </p>
+
+                            <label for="rent-amount">Rent amount</label>
+                            <input
+                                type="number"
+                                id="rent-amount"
+                                min="0"
+                                step="0.01"
+                                placeholder="Enter amount"
+                            >
+                        </fieldset>
+
+                        <fieldset class="expense-card" id="food">
+                            <legend>Food</legend>
+                            <p class="expense-description">
+                                Groceries and meals
+                            </p>
+
+                            <div class="input-container"></div>
+                        </fieldset>
+
+                        <fieldset class="expense-card" id="utilities">
+                            <legend>Utilities</legend>
+                            <p class="expense-description">
+                                Electricity, water and bills
+                            </p>
+
+                            <div class="input-container"></div>
+                        </fieldset>
+
+                        <fieldset class="expense-card" id="entertainment">
+                            <legend>Entertainment</legend>
+                            <p class="expense-description">
+                                Leisure and personal activities
+                            </p>
+
+                            <div class="input-container"></div>
+                        </fieldset>
+
+                    </div>
+
+<div class="custom-category-panel">
+    <div>
+        <h3>Create Your Own Category</h3>
+        <p>Add expense categories that suit your personal needs.</p>
+    </div>
+
+    <div class="custom-category-controls">
+        <label for="custom-category-name">Category Name</label>
+
+        <input
+            type="text"
+            id="custom-category-name"
+            placeholder="e.g. Transportation, Education, Savings"
+            maxlength="40"
+        >
+
+        <button type="button" id="add-category">
+            + Add Category
+        </button>
+    </div>
+</div>
+
+<div class="expense-grid custom-expense-grid" id="custom-expense-grid">
+</div>
+
+                    <div class="add-expense-panel">
+                        <div>
+                            <h3>Add an Expense</h3>
+                            <p>Create additional expense entries under a category.</p>
+                        </div>
+
+                        <div class="expense-controls">
+                            <label for="entry-dropdown">Expense category</label>
+
+                            <select id="entry-dropdown" name="options">
+                                <option value="food" selected>Food</option>
+                                <option value="utilities">Utilities</option>
+                                <option value="entertainment">Entertainment</option>
+                            </select>
+
+                            <button type="button" id="add-entry">
+                                + Add Entry
+                            </button>
+                        </div>
+                    </div>
+
+                </section>
+
+                <div class="form-actions">
+                    <button type="submit" class="calculate-button">
+                        Calculate My Budget
+                    </button>
+
+                    <button type="button" id="clear" class="clear-button">
+                        Clear All
+                    </button>
+                </div>
+
+            </form>
+
+            <section id="print-report" class="print-report" aria-label="Printable budget report">
+
+    <header class="print-header">
+
+        <div class="print-brand">
+            <div class="print-logo">FBS</div>
+
+            <div class="print-brand-text">
+                <h1>FBS Budget</h1>
+                <p>ANALYTICAL CALCULATOR</p>
+            </div>
+        </div>
+
+        <div class="print-report-heading">
+            <h2 id="report-title"></h2>
+            <p>Personal Financial Budget Report</p>
+            <p id="report-date"></p>
+        </div>
+
+    </header>
+
+    <div id="report-content"></div>
+
+    <footer class="print-footer">
+        <p>
+            &copy; <span id="print-year"></span>
+            FBS Budget Analytical Calculator.
+            All Rights Reserved.
+        </p>
+        <p>Solving problems through creativity.</p>
+    </footer>
+
+</section>
+
+            <section
+                id="output"
+                class="output hide"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                <p class="eyebrow">YOUR FINANCIAL SUMMARY</p>
+                <div id="budget-summary"></div>
+
+                <div class="report-actions">
+    <button type="button" id="print-report-button">
+        Print Budget Report / Save as PDF
+    </button>
+
+    <button type="button" id="save-budget-button">
+    Save This Budget
+</button>
+</div>
+            </section>
+
+            <!-- SAVED BUDGETS SECTION -->
+<section class="saved-budgets-section">
+
+    <div class="section-heading">
+        <p class="eyebrow">YOUR FINANCIAL RECORDS</p>
+        <h2>Saved Budgets</h2>
+        <p>Access and manage your previously saved budgets.</p>
+    </div>
+
+    <div id="saved-budgets-list" class="saved-budgets-list">
+
+        <p class="empty-saved-budgets">
+            You have no saved budgets yet.
+        </p>
+
+    </div>
+
+</section>
+
+        </section>
+
+        <footer class="site-footer">
+            <p>
+                &copy; <span id="current-year"></span>
+                FBS Budget Analytical Calculator.
+            </p>
+            <p>Solving problems through creativity.</p>
+        </footer>
+
+    </main>
+
+    <script src="./script.js"></script>
+
+</body>
+</html>
